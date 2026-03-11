@@ -1,0 +1,94 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  z-index: 100;
+  transition: background-color 0.4s ease;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), transparent);
+}
+
+.scrolled {
+  background-color: var(--background);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.logo {
+  color: var(--netflix-red);
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+}
+
+.links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+
+.links a:hover {
+  opacity: 0.7;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  transition: all 0.3s ease;
+}
+
+.searchBox.open {
+  border: 1px solid white;
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.searchIcon {
+  cursor: pointer;
+}
+
+.searchInput {
+  background: transparent;
+  border: none;
+  color: white;
+  outline: none;
+  width: 200px;
+  font-size: 0.9rem;
+}
+
+.iconBtn {
+  cursor: pointer;
+}
+
+.profile {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .links {
+    display: none;
+  }
+}

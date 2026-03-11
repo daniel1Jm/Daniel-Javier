@@ -1,0 +1,171 @@
+.container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  color: white;
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--netflix-red);
+  border-top: 4px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorText {
+  color: #ff4d4d;
+  margin-bottom: 1rem;
+  text-align: center;
+  padding: 0 2rem;
+}
+
+.retryBtn {
+  background: white;
+  color: black;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.adOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adContent {
+  text-align: center;
+}
+
+.adLabel {
+  background: #ffcc00;
+  color: black;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.skipBtn {
+  margin-top: 1.5rem;
+  background: white;
+  color: black;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  padding: 1rem;
+  transition: opacity 0.3s;
+  opacity: 0;
+  z-index: 20;
+}
+
+.container:hover .controls,
+.controlsVisible {
+  opacity: 1;
+}
+
+.progressContainer {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.progressBar {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.3);
+  outline: none;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.progressBar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--netflix-red);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.buttonsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn {
+  color: white;
+  padding: 0.5rem;
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.2);
+}
+
+.serverLabel {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ccc;
+}
+
+.leftBtns, .rightBtns {
+  display: flex;
+  gap: 0.5rem;
+}

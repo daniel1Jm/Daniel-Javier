@@ -1,0 +1,57 @@
+.container {
+  background-color: var(--background);
+  min-height: 100vh;
+}
+
+.main {
+  position: relative;
+}
+
+.content {
+  padding: 0 4%;
+  margin-top: -150px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-bottom: 100px;
+}
+
+.rowTitle {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  transition: color 0.3s;
+}
+
+.rowTitle:hover {
+  color: #fff;
+}
+
+.movieGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 1200px) {
+  .movieGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .movieGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .content {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .movieGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
